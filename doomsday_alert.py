@@ -195,22 +195,30 @@ def main():
     now_ts = time.time()
     cinepolis_due = now_ts >= state.get("cinepolis_next", 0)
 
-    html = fetch(MOVIE_URL)
-    open_dates, _, _ = parse(html)
+    try:
+        open_dates, _, _ = parse(fetch(MOVIE_URL))
+    except Exception as e:
+        open_dates = None
+        log(f"district unavailable: {e!r}")
 
     for d in WATCH_DATES:
         sessions = {}
-        if d not in open_dates:
+        if open_dates is None:
+            pass
+        elif d not in open_dates:
             log(f"{d}: District not open yet (open: {', '.join(open_dates)})")
         else:
             if d not in state["dates"]:
                 state["dates"].append(d)
                 if not first_run:
                     alerts.append(f"BOOKING OPEN for {d}!")
-            _, selected, sessions = parse(fetch(f"{MOVIE_URL}?fromdate={d}"))
-            if selected != d:
-                log(f"{d}: District page returned {selected}, skipping it")
-                sessions = {}
+            try:
+                _, selected, sessions = parse(fetch(f"{MOVIE_URL}?fromdate={d}"))
+                if selected != d:
+                    log(f"{d}: District page returned {selected}, skipping it")
+                    sessions = {}
+            except Exception as e:
+                log(f"district error: {e!r}")
         if cinepolis_due:
             try:
                 sessions.update(cinepolis_sessions(d))
