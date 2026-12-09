@@ -1,0 +1,4 @@
+config.json
+alert.log
+__pycache__/
+*.bak.py
