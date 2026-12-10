@@ -12,7 +12,7 @@ from pathlib import Path
 
 # ---- settings -------------------------------------------------------------
 WATCH_DATES = ["2026-12-17"]          # add "2026-12-18" ... as needed
-MIN_TIME = "17:00"                   # only shows starting at/after this time
+MIN_TIME = "16:30"                   # only shows starting at/after this time
 MAX_TIME = "22:00"                    # ...and at/before this time (10:55 PM is too late)
 ALERT_ON_SEATS = True                 # alert when a sold-out evening show frees seats
 NTFY_TOPIC = "doomsday-cbe-7q4x9k2m"  # subscribe to this topic in the ntfy app
